@@ -1,0 +1,92 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState } from 'react';
+import { AnimatePresence } from 'motion/react';
+import LoadingScreen from './components/LoadingScreen';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import AboutUs from './components/AboutUs';
+import WhyChooseUs from './components/WhyChooseUs';
+import MenuSection from './components/MenuSection';
+import SpecialOffers from './components/SpecialOffers';
+import ChefsSection from './components/ChefsSection';
+import GallerySection from './components/GallerySection';
+import Testimonials from './components/Testimonials';
+import ReservationSection from './components/ReservationSection';
+import FAQSection from './components/FAQSection';
+import ContactSection from './components/ContactSection';
+import Footer from './components/Footer';
+import BackToTop from './components/BackToTop';
+import FloatingActions from './components/FloatingActions';
+
+export default function App() {
+  const [loading, setLoading] = useState(true);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="relative min-h-screen bg-luxury-black font-sans text-gray-100 overflow-x-hidden selection:bg-gold-400 selection:text-luxury-black">
+      <AnimatePresence mode="wait">
+        {loading ? (
+          <LoadingScreen key="loader" onFinished={() => setLoading(false)} />
+        ) : (
+          <div key="content" className="relative">
+            {/* Header / Sticky Glass Navigation */}
+            <Navbar onReserveClick={() => scrollToSection('reservation')} />
+
+            {/* Immersive Cinematic Hero Banner */}
+            <Hero
+              onReserveClick={() => scrollToSection('reservation')}
+              onExploreClick={() => scrollToSection('menu')}
+            />
+
+            {/* Heritage / About Us Stories */}
+            <AboutUs />
+
+            {/* Modular Animated Value Cards */}
+            <WhyChooseUs />
+
+            {/* Curated Interactive Gastronomy Menu */}
+            <MenuSection />
+
+            {/* Special Promo Coupon Offers */}
+            <SpecialOffers />
+
+            {/* Master Chefs Credentials */}
+            <ChefsSection />
+
+            {/* Photo Masonry Gallery with Zoom Lightbox */}
+            <GallerySection />
+
+            {/* Patron Feedback & Star Testimonials */}
+            <Testimonials />
+
+            {/* Dynamic Seating & Reservation Form */}
+            <ReservationSection />
+
+            {/* Interactive Collapsible FAQ Accordion */}
+            <FAQSection />
+
+            {/* Interactive Map & Direct Call Cards */}
+            <ContactSection />
+
+            {/* Luxury Sitemap Sitemaps, Operating Hours & Newsletter */}
+            <Footer />
+
+            {/* Floating Quick Triggers */}
+            <BackToTop />
+            <FloatingActions />
+          </div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

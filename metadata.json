@@ -1,0 +1,6 @@
+{
+  "name": "The Rustic Spoon",
+  "description": "The Rustic Spoon - Fresh Flavors, Warm Memories. A premium luxury dining restaurant in Indore, Madhya Pradesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
